@@ -1,0 +1,280 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens
+ * ─────────────
+ * Dark neutral surfaces, off-white text, one accent (electric lime) used sparingly:
+ * primary actions, active navigation, focus, key highlights.
+ *
+ * Measured contrast (on bg / surface / card):
+ *   text    17.0 / 15.5 / 13.8
+ *   muted    8.2 /  7.5 /  6.6
+ *   subtle   6.0 /  5.4 /  4.8   ← metadata; still AA for body text
+ *   accent  15.0 / 13.7 / 12.1   ← accent-ink on accent: 15.0
+ *   input    3.9 /  3.6 /  3.2   ← form field borders (WCAG 1.4.11 needs 3:1)
+ *   line / line-strong are decorative only.
+ */
+@theme {
+  --color-bg: #111315;
+  --color-surface: #191d20;
+  --color-card: #22272b;
+  --color-line: #343b40;
+  --color-line-strong: #4a5359;
+  --color-input: #6b747a;
+  --color-text: #f4f5f0;
+  --color-muted: #a6adb2;
+  --color-subtle: #8b9399;
+  --color-accent: #a3ff38;
+  --color-accent-hover: #b8ff66;
+  --color-accent-soft: #a3ff381a;
+  --color-accent-ink: #111315;
+  --color-accent-glow: #a3ff3866;
+  --color-warn: #e8c36a;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    background: var(--color-bg);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Anchored sections clear the sticky header. */
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  /* Metadata label: small mono uppercase. */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-subtle);
+  }
+
+  /* Display type: Geist, heavy and tight. Typography carries the identity. */
+  .display {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+  .display em {
+    font-style: normal;
+    color: var(--color-accent);
+  }
+
+  /* Type scale for headings. */
+  .text-hero {
+    font-size: clamp(2.75rem, 7vw, 5.5rem);
+  }
+  .text-section {
+    font-size: clamp(2.25rem, 4vw, 3.5rem);
+  }
+
+  /* Atmospheric background: a faint lime glow and a masked grid. */
+  .atmosphere {
+    background:
+      radial-gradient(60rem 30rem at 85% -10%, #a3ff380f, transparent 60%),
+      radial-gradient(40rem 24rem at 0% 10%, #f4f5f008, transparent 60%);
+  }
+  /*
+   * Fine grain: a tiny pre-rendered noise tile (96×96 PNG, decoded once, cheap to paint).
+   * Drawn in its own layer so it stacks on top of .atmosphere's glow instead of replacing it.
+   * Use on an element that is already positioned (the atmosphere layers are absolute).
+   */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("/images/grain.png");
+    background-size: 96px 96px;
+  }
+
+  /*
+   * Lime rules: the accent marks actions, the current state, interaction,
+   * the signature full stop and small markers. It is never used for body text.
+   */
+  .stop::after {
+    content: ".";
+    color: var(--color-accent);
+  }
+
+  /* Inline text link: neutral underline that turns lime on hover and focus. */
+  .link {
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 0.2s;
+  }
+  .link:hover,
+  .link:focus-visible {
+    text-decoration-color: var(--color-accent);
+  }
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, #f4f5f00a 1px, transparent 1px),
+      linear-gradient(to bottom, #f4f5f00a 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black, transparent 75%);
+  }
+}
+
+/* ─── Process diagram (hero) ─────────────────────────────────────────────── */
+
+/*
+ * The finished state is the default style: track filled, every stage lit.
+ * With motion allowed it plays once on load, from dim to lit, then stays still.
+ * Track fills over 2.4s after a 0.5s delay, so it reaches stage i at 0.5s + i × 0.8s.
+ */
+.process-fill {
+  transform-origin: top;
+}
+.process-node {
+  border-color: var(--color-accent);
+  /* Opaque tint (not the translucent accent-soft) so the track never shows through. */
+  background: color-mix(in srgb, var(--color-accent) 12%, var(--color-surface));
+  color: var(--color-accent);
+}
+.process-signal {
+  opacity: 0;
+}
+
+/* ─── Motion ─────────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Scroll reveal: CSS only, progressive enhancement, never hides content without support. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+
+  .hero-in {
+    animation: hero-in 0.7s var(--ease-out-quart) both;
+  }
+
+  .process-fill {
+    animation: process-fill 2.4s linear 0.5s both;
+  }
+  .process-signal {
+    animation: process-signal 2.4s linear 0.5s both;
+  }
+  .process-node {
+    animation: process-node 0.4s ease-out both;
+    animation-delay: calc(0.5s + var(--i) * 0.8s);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes process-fill {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes process-signal {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  4%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes process-node {
+  from {
+    border-color: var(--color-line-strong);
+    background: var(--color-surface);
+    color: var(--color-subtle);
+  }
+  to {
+    border-color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 12%, var(--color-surface));
+    color: var(--color-accent);
+  }
+}
