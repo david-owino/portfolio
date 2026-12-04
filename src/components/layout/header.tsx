@@ -150,9 +150,9 @@ export function Header({ github, linkedin }: Props) {
           href="/"
           onClick={close}
           aria-label="davecreates, home"
-          className="-ml-1 inline-flex min-h-11 items-center gap-2 rounded-md px-1 font-mono text-sm tracking-tight text-text transition-colors hover:text-accent"
+          className="-ml-1 inline-flex min-h-11 items-center gap-2 rounded-md px-1 font-mono text-[1.155rem] tracking-tight text-text transition-colors hover:text-accent"
         >
-          <DcMark size={28} />
+          <DcMark size={37} />
           davecreates
         </Link>
 
