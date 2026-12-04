@@ -1,4 +1,4 @@
-import { ArrowUpRight, Download, Mail, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Download, Mail } from "lucide-react";
 import type { ReactNode } from "react";
 import { profile } from "@/content";
 import { ContactForm } from "@/components/contact/contact-form";
@@ -6,7 +6,7 @@ import { CopyButton } from "@/components/contact/copy-button";
 import { ButtonLink } from "@/components/ui/button";
 import { contactFormEnabled } from "@/lib/env";
 import { PendingNote } from "@/components/ui/pending";
-import { GitHubIcon, LinkedInIcon } from "@/components/ui/icons";
+import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { showPending } from "@/lib/site";
 import { SectionLabel } from "@/components/ui/section-header";
 import { contactMeta } from "@/lib/section-meta";
@@ -83,7 +83,7 @@ export function Contact() {
         <ContactRow
           href={`https://wa.me/${whatsapp.replace(/\D/g, "")}`}
           external
-          icon={<MessageCircle className="size-4" aria-hidden="true" />}
+          icon={<WhatsAppIcon className="size-4" />}
           label="WhatsApp"
           value={formatPhone(whatsapp)}
         />
