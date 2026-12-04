@@ -7,5 +7,5 @@ describe("section header notes", () => {
   it("summarise the experience range and count", () => expect(experienceMeta()).toBe("2020–2026 · 3 roles"));
   it("count projects and those in development", () => expect(projectsMeta()).toBe("4 projects · 1 in development"));
   it("count AI examples by maturity, in order", () => expect(aiMeta()).toBe("1 in use · 1 experiment · 1 idea"));
-  it("list only contact channels that exist", () => expect(contactMeta()).toBe("Email · LinkedIn · GitHub"));
+  it("list only contact channels that exist", () => expect(contactMeta()).toBe("Email · WhatsApp · LinkedIn · GitHub"));
 });

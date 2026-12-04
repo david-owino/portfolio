@@ -5,15 +5,16 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ButtonLink } from "@/components/ui/button";
+import { DcMark } from "@/components/ui/dc-mark";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/icons";
 import { contactCta, currentNav, navHref, navItems, type NavId } from "@/lib/nav";
 
-type Props = { name: string; github: string; linkedin: string };
+type Props = { github: string; linkedin: string };
 
 /** Elements outside the header that become inert while the mobile menu is open. */
 const OUTSIDE = ["main", "site-footer"];
 
-export function Header({ name, github, linkedin }: Props) {
+export function Header({ github, linkedin }: Props) {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [open, setOpen] = useState(false);
@@ -148,13 +149,11 @@ export function Header({ name, github, linkedin }: Props) {
         <Link
           href="/"
           onClick={close}
-          aria-label={`${name}, home`}
-          className="inline-flex min-h-11 items-center font-mono text-sm tracking-tight text-text transition-colors hover:text-accent"
+          aria-label="davecreates, home"
+          className="-ml-1 inline-flex min-h-11 items-center gap-2 rounded-md px-1 font-mono text-sm tracking-tight text-text transition-colors hover:text-accent"
         >
-          {name.toLowerCase().replace(" ", ".")}
-          <span className="text-accent" aria-hidden="true">
-            _
-          </span>
+          <DcMark size={28} />
+          davecreates
         </Link>
 
         <div className="hidden items-center gap-4 md:flex">

@@ -38,4 +38,4 @@ export const aiMeta = () => {
 export const skillsMeta = () => "Evidence of use, not self-ratings";
 
 export const contactMeta = () =>
-  [profile.email ? "Email" : null, "LinkedIn", "GitHub"].filter(Boolean).join(" · ");
+  [profile.email ? "Email" : null, profile.whatsapp ? "WhatsApp" : null, "LinkedIn", "GitHub"].filter(Boolean).join(" · ");

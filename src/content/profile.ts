@@ -75,6 +75,7 @@ export const profile: Profile = {
   ],
 
   email: "hello@davecreates.ink",
+  whatsapp: "+254750549815",
   location: pending("Nairobi, Kenya, working across all problem existing time zones ⚡⚡"),
   // Only state availability you have confirmed, e.g. "Open to remote roles and freelance projects".
   availability: pending("Open to remote roles and freelance projects"),

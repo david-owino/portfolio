@@ -49,6 +49,8 @@ export interface Profile {
   education: { institution: string; qualification: string; start: number; end: number }[];
   /** `null` until a real address is supplied. */
   email: string | null;
+  /** WhatsApp number in international format, e.g. "+254700000000". `null` hides it. */
+  whatsapp: string | null;
   location: Text;
   /**
    * Only state availability David has confirmed. A `Pending` value shows a

@@ -192,6 +192,11 @@
   opacity: 0;
 }
 
+/* The nav mark's underscore cursor (components/ui/dc-mark.tsx). It blinks only in the motion block below. */
+.dc-cursor {
+  fill: var(--color-accent);
+}
+
 /* ─── Motion ─────────────────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -217,6 +222,20 @@
   .process-node {
     animation: process-node 0.4s ease-out both;
     animation-delay: calc(0.5s + var(--i) * 0.8s);
+  }
+
+  /* Terminal cursor: 0.53s on, 0.53s off, hard steps with no fade. */
+  .dc-cursor {
+    animation: dc-blink 1.06s steps(1, end) infinite;
+  }
+}
+
+@keyframes dc-blink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
   }
 }
 

@@ -1,4 +1,4 @@
-import { ArrowUpRight, Download, Mail } from "lucide-react";
+import { ArrowUpRight, Download, Mail, MessageCircle } from "lucide-react";
 import type { ReactNode } from "react";
 import { profile } from "@/content";
 import { ContactForm } from "@/components/contact/contact-form";
@@ -51,8 +51,14 @@ function ContactRow({
   );
 }
 
+/** "+254700000000" → "+254 700 000 000". Other formats are shown as given. */
+function formatPhone(n: string) {
+  const m = n.match(/^\+(\d{3})(\d{3})(\d{3})(\d{3})$/);
+  return m ? `+${m[1]} ${m[2]} ${m[3]} ${m[4]}` : n;
+}
+
 export function Contact() {
-  const { email, linkedin, github, cv } = profile;
+  const { email, whatsapp, linkedin, github, cv } = profile;
   // Server-side check: the form renders only when an email provider is configured.
   const formEnabled = contactFormEnabled();
 
@@ -72,6 +78,15 @@ export function Contact() {
             <PendingNote note="Add your email address in src/content/profile.ts (profile.email)" />
           </li>
         )
+      )}
+      {whatsapp && (
+        <ContactRow
+          href={`https://wa.me/${whatsapp.replace(/\D/g, "")}`}
+          external
+          icon={<MessageCircle className="size-4" aria-hidden="true" />}
+          label="WhatsApp"
+          value={formatPhone(whatsapp)}
+        />
       )}
       <ContactRow href={linkedin} external icon={<LinkedInIcon className="size-4" />} label="LinkedIn" value="David Owino" />
       <ContactRow href={github} external icon={<GitHubIcon className="size-4" />} label="GitHub" value="@david-owino" />

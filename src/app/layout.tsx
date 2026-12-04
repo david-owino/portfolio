@@ -39,7 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang={site.locale} className={`${geist.variable} ${geistMono.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <SkipLink />
-        <Header name={profile.name} github={profile.github} linkedin={profile.linkedin} />
+        <Header github={profile.github} linkedin={profile.linkedin} />
         <main id="main" className="flex-1">
           {children}
         </main>
