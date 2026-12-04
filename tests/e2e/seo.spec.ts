@@ -48,6 +48,7 @@ test.describe("SEO", () => {
       ["/opengraph-image", "image/png"],
       ["/projects/kadi/opengraph-image", "image/png"],
       ["/icon.svg", "image/svg+xml"],
+      ["/apple-icon", "image/png"],
       ["/manifest.webmanifest", "application/manifest+json"],
     ] as const) {
       const res = await request.get(path);
