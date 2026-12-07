@@ -1,4 +1,4 @@
-import { pending, type SkillGroup } from "./types";
+import type { SkillGroup } from "./types";
 
 /**
  * Skills from the portfolio spec, grouped by layer.
@@ -17,9 +17,9 @@ export const skills: SkillGroup[] = [
       { name: "React", evidence: [{ where: "DigitalQatalyst", kind: "work" }, { where: "4U2 Inc", kind: "project" }] },
       { name: "Next.js", evidence: [{ where: "4U2 Inc", kind: "project" }, { where: "Kadi", kind: "project" }] },
       { name: "Vite", evidence: [{ where: "DigitalQatalyst", kind: "work" }] },
-      { name: "JavaScript" },
-      { name: "HTML" },
-      { name: "CSS" },
+      { name: "HTML", evidence: [{ where: "Kadi", kind: "project" }] },
+      { name: "CSS", evidence: [{ where: "Kadi", kind: "project" }] },
+      { name: "JavaScript", evidence: [{ where: "Self-study", kind: "learning" }] },
     ],
   },
   {
@@ -27,9 +27,10 @@ export const skills: SkillGroup[] = [
     skills: [
       { name: "Authentication integrations", evidence: [{ where: "DigitalQatalyst", kind: "work" }, { where: "4U2 Inc", kind: "project" }] },
       { name: "Node.js", evidence: [{ where: "Kadi", kind: "project" }] },
+      { name: "Socket.IO", evidence: [{ where: "Kadi", kind: "project" }] },
       { name: "REST APIs", evidence: [{ where: "4U2 Inc", kind: "project" }] },
       { name: "Backend application development", evidence: [{ where: "4U2 Inc", kind: "project" }, { where: "Kadi", kind: "project" }] },
-      { name: "Express", note: pending("Where have you used Express?") },
+      { name: "Express", evidence: [{ where: "Self-study", kind: "learning" }] },
     ],
   },
   {
@@ -37,17 +38,20 @@ export const skills: SkillGroup[] = [
     skills: [
       { name: "PostgreSQL", evidence: [{ where: "DigitalQatalyst", kind: "work" }, { where: "4U2 Inc", kind: "project" }] },
       { name: "Supabase", evidence: [{ where: "DigitalQatalyst", kind: "work" }, { where: "Jipange", kind: "project" }] },
+      { name: "SQLite", evidence: [{ where: "Kadi", kind: "project" }] },
       { name: "Redis", evidence: [{ where: "4U2 Inc", kind: "project" }] },
       { name: "Vercel", evidence: [{ where: "4U2 Inc", kind: "project" }] },
       { name: "Netlify", evidence: [{ where: "4U2 Inc", kind: "project" }] },
-      { name: "MongoDB", note: pending("Where have you used MongoDB?") },
-      { name: "Docker", note: pending("Where have you used Docker?") },
+      { name: "Fly.io", evidence: [{ where: "Kadi", kind: "project" }] },
+      { name: "MongoDB", evidence: [{ where: "Self-study", kind: "learning" }] },
+      { name: "Docker", evidence: [{ where: "Self-study", kind: "learning" }] },
     ],
   },
   {
     title: "Other",
     skills: [
       { name: "Product development", evidence: [{ where: "Jipange", kind: "project" }, { where: "Kadi", kind: "project" }] },
+      { name: "Automated testing (Vitest, Playwright)", evidence: [{ where: "Kadi", kind: "project" }] },
       { name: "AI-assisted development", evidence: [{ where: "Kadi", kind: "project" }, { where: "Jipange", kind: "project" }] },
       { name: "Flutter", evidence: [{ where: "Jipange", kind: "project" }] },
       { name: "Dart", evidence: [{ where: "Jipange", kind: "project" }] },

@@ -24,7 +24,7 @@ function Timeline() {
     })),
     ...profile.education.map((e) => ({
       key: e.institution,
-      label: "Diploma",
+      label: e.qualification.replace(/^Major in /, ""),
       from: e.start,
       to: e.end + 1,
       kind: "study" as const,

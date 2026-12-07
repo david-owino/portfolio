@@ -8,7 +8,7 @@ import { ArchitectureDiagram } from "@/components/projects/architecture-diagram"
 import { FeatureIcon, FeatureTally, featureStateOrder } from "@/components/projects/feature-state";
 import { Milestones } from "@/components/projects/milestones";
 import { ProjectLinks } from "@/components/projects/project-links";
-import { ProjectVisual } from "@/components/projects/project-visual";
+import { ProjectArt } from "@/components/projects/project-art";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Badge, StatusBadge } from "@/components/ui/badge";
 import { ContentText, hasContent, PendingNote } from "@/components/ui/pending";
@@ -112,7 +112,11 @@ export default async function CaseStudyPage({ params }: Props) {
               <p className="mt-6 max-w-xl text-xl text-pretty text-muted">{project.summary}</p>
               <ProjectLinks project={project} className="mt-4" />
             </div>
-            <ProjectVisual visual={project.visual} className="aspect-[400/228] rounded-2xl border border-line" />
+            <ProjectArt
+              project={project}
+              sizes="(min-width: 1024px) 36rem, 100vw"
+              className="aspect-[400/228] rounded-2xl border border-line"
+            />
           </div>
         </div>
       </header>
@@ -274,6 +278,21 @@ export default async function CaseStudyPage({ params }: Props) {
                   </ul>
                 </div>
               ))}
+              {project.nextUp && project.nextUp.length > 0 && (
+                <div>
+                  <h3 className="flex items-center gap-2 font-mono text-xs tracking-wide text-subtle uppercase">
+                    <FeatureIcon state="planned" className="size-3.5" />
+                    Next up · v2
+                  </h3>
+                  <ul className="mt-3 space-y-2">
+                    {project.nextUp.map((item) => (
+                      <li key={item} className="text-base text-muted">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
             {cs.milestones && cs.milestones.length > 0 && (
               <div className="pt-4">

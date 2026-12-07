@@ -22,8 +22,9 @@ export const experienceMeta = () => {
 };
 
 export const projectsMeta = () => {
-  const building = projects.filter((p) => p.status === "in-development" || p.status === "private-development").length;
-  return [plural(projects.length, "project"), building > 0 ? `${building} in development` : null].filter(Boolean).join(" · ");
+  const live = projects.filter((p) => p.status === "live").length;
+  const building = projects.filter((p) => p.listing === "building").length;
+  return [live > 0 ? `${live} live` : null, building > 0 ? `${building} in progress` : null].filter(Boolean).join(" · ");
 };
 
 export const aiMeta = () => {

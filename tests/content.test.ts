@@ -93,6 +93,10 @@ describe("projects", () => {
     }
   });
 
+  it("give a case study page only to featured projects", () => {
+    for (const p of projects) if (p.listing === "building") expect(p.caseStudyState).toBe("none");
+  });
+
   it("generate case study pages only for projects that have one", () => {
     const slugs = caseStudyProjects().map((p) => p.slug);
     for (const p of projects) expect(slugs.includes(p.slug)).toBe(p.caseStudyState !== "none");

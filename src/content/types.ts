@@ -158,6 +158,14 @@ export interface CodeSample {
   code: string;
 }
 
+/** An image under /public, with its intrinsic size. */
+export interface Media {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
 /** Follows the case-study structure in the portfolio spec, in reading order. */
 export interface CaseStudy {
   overview: Text;
@@ -172,7 +180,7 @@ export interface CaseStudy {
   /** Trade-offs made and lessons learned. */
   lessons: Text;
   /** Images under /public/images/projects/<slug>/. Empty shows a placeholder in development. */
-  media: { src: string; alt: string; width: number; height: number }[];
+  media: Media[];
   status: Text;
   /** Layered architecture, each part marked by whether it exists yet. */
   architectureDiagram?: ArchitectureDiagram;
@@ -227,6 +235,17 @@ export interface Project {
   /** Card artwork. */
   visual: "ledger" | "cards" | "explainer" | "marketplace";
   caseStudyState: CaseStudyState;
+  /**
+   * featured: a full card (and case study page, if any).
+   * building: a one-line "Currently building" item with no card or case study page.
+   */
+  listing: "featured" | "building";
+  /** Card bullets that lead with results. When set, the card shows these instead of the feature tally. */
+  highlights?: string[];
+  /** A screenshot used as the card and case-study artwork instead of `visual`. */
+  cover?: Media;
+  /** What the next version adds. Listed under "Next up" in the case study; not counted as features. */
+  nextUp?: string[];
   caseStudy: CaseStudy;
 }
 

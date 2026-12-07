@@ -1,9 +1,9 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
 import type { Project } from "@/content";
 import { FeatureTally } from "@/components/projects/feature-state";
 import { ProjectLinks } from "@/components/projects/project-links";
-import { ProjectVisual } from "@/components/projects/project-visual";
+import { ProjectArt } from "@/components/projects/project-art";
 import { StatusBadge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { TagList } from "@/components/ui/tag";
@@ -23,8 +23,9 @@ export function ProjectCard({ project, index, flip = false }: { project: Project
       aria-labelledby={titleId}
       className="reveal group grid overflow-hidden bg-bg lg:grid-cols-2"
     >
-      <ProjectVisual
-        visual={project.visual}
+      <ProjectArt
+        project={project}
+        sizes="(min-width: 1024px) 36rem, 100vw"
         className={`aspect-[400/228] border-b border-line transition-[filter] duration-500 group-hover:brightness-110 lg:aspect-auto lg:min-h-full lg:border-b-0 ${
           flip ? "lg:order-2 lg:border-l" : "lg:border-r"
         }`}
@@ -59,7 +60,18 @@ export function ProjectCard({ project, index, flip = false }: { project: Project
 
         <p className="mt-4 text-muted">{project.summary}</p>
 
-        <FeatureTally features={project.features} className="mt-6" />
+        {project.highlights?.length ? (
+          <ul className="mt-6 space-y-2" aria-label="Highlights">
+            {project.highlights.map((h) => (
+              <li key={h} className="flex gap-2.5 text-sm text-muted">
+                <Check className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
+                {h}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <FeatureTally features={project.features} className="mt-6" />
+        )}
 
         {project.stack.length > 0 && <TagList items={project.stack} max={6} label="Technology stack" className="mt-5" />}
 
