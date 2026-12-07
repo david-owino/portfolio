@@ -67,7 +67,7 @@ export const profile: Profile = {
 export const site: SiteConfig = {
   title: "David Owino: Software Developer",
   description:
-    "David Owino is a software developer who builds full-stack web applications, Kenya-first fintech products and practical AI features, from requirements through to delivery.",
+    "David Owino is a full-stack developer in Nairobi building web apps and AI-powered products, including Kadi, a live real-time multiplayer card game.",
   locale: "en",
   keywords: [
     "David Owino",
