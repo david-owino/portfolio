@@ -18,7 +18,7 @@ export const profile: Profile = {
       {
         period: "2020–2024",
         title: "Foundations",
-        body: "I majored in Computer Science at the Technical University of Mombasa. Alongside my studies I started building for the web as a junior developer apprentice at Dricksoft Enterprise, and moved into IT and technical support at Inburst Corporate, where I worked from 2021 to 2025.",
+        body: "I studied Computer Science at the Technical University of Mombasa. Alongside my studies I started building for the web as a junior developer apprentice at Dricksoft Enterprise, and moved into IT and technical support at Inburst Corporate, where I worked from 2021 to 2025.",
       },
       {
         period: "2025–2026",
@@ -68,7 +68,7 @@ export const profile: Profile = {
   education: [
     {
       institution: "Technical University of Mombasa",
-      qualification: "Major in Computer Science",
+      qualification: "Computer Science",
       start: 2020,
       end: 2024,
     },

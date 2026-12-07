@@ -11,9 +11,9 @@ const isUrl = (s: string) => {
 
 describe("profile", () => {
   it("never describes the diploma as a degree", () => {
-    for (const e of profile.education) expect(e.qualification).not.toMatch(/degree|bachelor|bsc/i);
+    for (const e of profile.education) expect(e.qualification).not.toMatch(/degree|bachelor|bsc|major/i);
     const about = [profile.about.intro, ...profile.about.chapters.map((c) => c.body)].join(" ");
-    expect(about).not.toMatch(/\bdegree\b/i);
+    expect(about).not.toMatch(/\bdegree\b|\bmajor(ed)?\b/i);
   });
 
   it("has valid social links", () => {
