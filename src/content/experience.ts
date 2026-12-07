@@ -8,20 +8,19 @@ import { pending, type Role } from "./types";
 export const experience: Role[] = [
   {
     company: "DigitalQatalyst",
-    title: "Development Lead",
+    title: "Technical Development Lead",
     start: { year: 2025, month: 1 },
     end: { year: 2026, month: 9 },
+    // Supplied by David (Dec 2026). No metrics, team size or sole ownership: none are documented.
     summary:
-      "Led development of web applications, taking features from requirements through to working implementation.",
+      "Worked across multiple business application initiatives, combining hands-on software engineering with technical coordination and enterprise integrations.",
     highlights: [
-      "Built web applications with React, Vite and TypeScript.",
-      "Worked with Supabase and PostgreSQL for data, authentication and backend services.",
-      "Implemented authentication integrations, including Better Auth and MSAL.",
-      "Integrated applications with the Microsoft ecosystem, including Power Pages and Dataverse.",
-      "Implemented application features and coordinated technical work, solving problems as they came up.",
+      "Led technical implementation across React, TypeScript, Vite and backend-integrated applications.",
+      "Developed and integrated application functionality involving MSAL, Azure External ID, Power Pages and Dataverse.",
+      "Contributed to administrative and customer-facing workflows, including Working Sessions Calendar functionality and synchronization.",
+      "Supported technical planning, troubleshooting, code quality, testing and deployment across application development initiatives.",
     ],
-    // "Power Pages" is my reading of "Pow Pages" in the spec. Correct it if that's wrong.
-    tech: ["React", "Vite", "TypeScript", "Supabase", "PostgreSQL", "Better Auth", "MSAL", "Power Pages", "Dataverse"],
+    tech: ["React", "TypeScript", "Vite", "Supabase", "Neon", "MSAL", "Azure External ID", "Power Pages", "Dataverse"],
   },
   {
     company: "Inburst Corporate",

@@ -26,6 +26,8 @@ export const skills: SkillGroup[] = [
     title: "Backend & APIs",
     skills: [
       { name: "Authentication integrations", evidence: [{ where: "DigitalQatalyst", kind: "work" }, { where: "4U2 Inc", kind: "project" }] },
+      { name: "Microsoft identity (MSAL, Azure External ID)", evidence: [{ where: "DigitalQatalyst", kind: "work" }] },
+      { name: "Power Pages and Dataverse", evidence: [{ where: "DigitalQatalyst", kind: "work" }] },
       { name: "Node.js", evidence: [{ where: "Kadi", kind: "project" }] },
       { name: "Socket.IO", evidence: [{ where: "Kadi", kind: "project" }] },
       { name: "REST APIs", evidence: [{ where: "4U2 Inc", kind: "project" }] },
@@ -38,6 +40,7 @@ export const skills: SkillGroup[] = [
     skills: [
       { name: "PostgreSQL", evidence: [{ where: "DigitalQatalyst", kind: "work" }, { where: "4U2 Inc", kind: "project" }] },
       { name: "Supabase", evidence: [{ where: "DigitalQatalyst", kind: "work" }, { where: "Jipange", kind: "project" }] },
+      { name: "Neon", evidence: [{ where: "DigitalQatalyst", kind: "work" }] },
       { name: "SQLite", evidence: [{ where: "Kadi", kind: "project" }] },
       { name: "Redis", evidence: [{ where: "4U2 Inc", kind: "project" }] },
       { name: "Vercel", evidence: [{ where: "4U2 Inc", kind: "project" }] },
