@@ -15,7 +15,7 @@ test.describe("routes", () => {
   }
 
   test("projects without a case study have no page", async ({ page }) => {
-    expect((await page.goto("/projects/ai-explainer"))?.status()).toBe(404);
+    expect((await page.goto("/projects/jipange"))?.status()).toBe(404);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("doesn't exist");
   });
 
@@ -31,13 +31,12 @@ test.describe("routes", () => {
       const link = page.locator(`#projects a[href="/projects/${slug}"]`);
       await expect(link).toHaveCount(1);
     }
-    await expect(page.locator('#projects a[href="/projects/ai-explainer"]')).toHaveCount(0);
+    await expect(page.locator('#projects a[href="/projects/jipange"]')).toHaveCount(0);
+    await expect(page.locator("#projects").getByText("Currently building")).toBeVisible();
   });
 
-  test("case study pages chain to the next one and back to projects", async ({ page }) => {
+  test("case study pages link back to projects", async ({ page }) => {
     await page.goto("/projects/kadi");
-    await page.getByRole("navigation", { name: "Next case study" }).getByRole("link").click();
-    await expect(page).toHaveURL(/\/projects\/4u2-marketplace$/);
     await page.getByRole("link", { name: "All projects" }).click();
     await expect(page).toHaveURL(/\/#projects$/);
   });

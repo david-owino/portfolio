@@ -28,7 +28,6 @@ export const aiExamples: AIExample[] = [
     problem: "Most explanations are written for a single audience, so they are too dense for some readers and too shallow for others.",
     approach: "Exploring how AI can adapt an explanation to what a learner already knows, and how to keep it accurate.",
     value: "Information that is accessible to more people.",
-    project: "ai-explainer",
   },
 ];
 

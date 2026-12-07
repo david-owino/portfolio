@@ -8,7 +8,7 @@ export const profile: Profile = {
     headline: "I build software that turns ideas into useful products.",
     highlight: "useful products.",
     summary:
-      "I'm David😎, a software developer interested in building practical digital products and exploring how applied AI can make them better.",
+      "I'm David, a software developer interested in building practical digital products and exploring how applied AI can make them better.",
   },
 
   about: {

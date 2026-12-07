@@ -20,8 +20,9 @@ export const projects: Project[] = [
     status: "private-development",
     visibility: "private",
     order: 1,
+    listing: "building",
     visual: "ledger",
-    caseStudyState: "incomplete",
+    caseStudyState: "none",
     stack: ["Flutter", "Dart", "Riverpod", "go_router", "Isar", "Supabase", "PostgreSQL", "Kotlin"],
     features: [
       { label: "Sign-up, login and password reset", state: "built" },
@@ -141,24 +142,40 @@ export const projects: Project[] = [
     name: "Kadi",
     category: "Gaming / Real-time Applications",
     summary:
-      "The Kenyan card game, live in the browser: private tables for 2–4 players and bots, run by an authoritative game server on a tested rules engine.",
+      "A real-time version of the Kenyan card game for 2–4 players. Create a private table, share the code or a WhatsApp link, and play as a guest with no sign-up. Bots fill any empty seats.",
     status: "live",
     visibility: "private",
     order: 2,
     visual: "cards",
     caseStudyState: "complete",
+    listing: "featured",
+    cover: {
+      src: "/images/projects/kadi/table.png",
+      alt: "A three-player Kadi game in progress: an Ace of Hearts on the pile with Hearts called, and the table talk log beside it",
+      width: 1600,
+      height: 1000,
+    },
+    highlights: [
+      "The server validates every move, and each player sees only their own hand",
+      "383 tests and 450 seeded full-game simulations run in CI",
+      "Load-tested locally at 600 simulated players across 200 tables with no errors",
+    ],
+    nextUp: [
+      "A relay server so voice chat works reliably on mobile data, not just Wi-Fi",
+      "Phone-number (SMS) sign-in alongside Google",
+    ],
     stack: ["TypeScript", "Next.js", "React", "Node.js", "Socket.IO", "SQLite", "WebRTC", "Fly.io", "Vitest", "Playwright"],
     features: [
       { label: "Rules engine implementing the full written spec, with seeded randomness", state: "built" },
       { label: "Authoritative Socket.IO server: every move validated, each player sees only their own hand", state: "built" },
       { label: "Guest play, private tables with 6-letter codes and WhatsApp invites", state: "built" },
-      { label: "2–4 players, with bots to fill empty seats", state: "built" },
+      { label: "2–4 players, with bots to fill empty seats, plus offline games against bots", state: "built" },
       { label: "Idempotent, versioned actions", state: "built" },
       { label: "Reconnection with a 30-second grace period, and game recovery after a server restart", state: "built" },
       { label: "Classic and Brutal game modes, with optional penalty stacking", state: "built" },
-      { label: "Turn timer, rematch, mobile layout and 8 card themes", state: "built" },
-      { label: "Voice chat between players (WebRTC); reliability on mobile data still being worked on", state: "in-progress" },
-      { label: "Player accounts, profiles, streaks and a leaderboard", state: "in-progress" },
+      { label: "Turn timer, rematch, phone and landscape layouts, and 8 card themes", state: "built" },
+      { label: "Google sign-in, player profiles, streaks and a public weekly leaderboard", state: "built" },
+      { label: "Voice chat between players (WebRTC), best on Wi-Fi", state: "built" },
     ],
     links: { live: "https://kadi-ke.fly.dev" },
     caseStudy: {
@@ -219,9 +236,15 @@ export const projects: Project[] = [
       // TODO: rewrite in my own words.
       lessons:
         "Writing the rules down before writing code was the most valuable step. Most of the difficulty in a card game is in how rules interact, and settling each ambiguity as a numbered decision gave the code exactly one answer to implement. Keeping the engine pure, with no UI or network code, is what made it testable: randomised tests can play whole games and check rule interactions that hand-written tests would miss. The trade-off was pace. Nothing was playable while the engine was being built, and variants like penalty stacking had to wait so the core game could be correct first.",
-      media: [],
+      media: [
+        { src: "/images/projects/kadi/table.png", alt: "Mid-game at a three-player table: the discard pile, each player's card count and the table talk log", width: 1600, height: 1000 },
+        { src: "/images/projects/kadi/lobby.png", alt: "A private table's lobby: the room code, a WhatsApp invite button, seated players, bot difficulty, voice chat, turn timer and game mode", width: 1600, height: 1000 },
+        { src: "/images/projects/kadi/phone.png", alt: "The same game on a phone, with the hand held as a fan and Play, Draw and KADI! buttons", width: 390, height: 844 },
+        { src: "/images/projects/kadi/win.png", alt: "The end-of-game screen: Brian wins after declaring Kadi, with Play again and Change table buttons", width: 1600, height: 1000 },
+        { src: "/images/projects/kadi/home.png", alt: "Kadi's home page: play against bots or create a private table for friends", width: 1600, height: 1000 },
+      ],
       status:
-        "Live and playable at kadi-ke.fly.dev, deployed automatically from main. 357 unit and integration tests and 4 end-to-end browser tests run in CI. Player accounts, profiles, streaks and a leaderboard are built but not switched on yet, because SMS sign-in is still in test mode. Voice chat needs a relay server to work reliably on mobile data.",
+        "Live and playable at kadi-ke.fly.dev, deployed automatically from main. Anyone can play as a guest; players who sign in with Google keep a profile, build streaks and appear on the weekly leaderboard. 383 unit and integration tests and 4 end-to-end browser tests run in CI.",
       architectureDiagram: {
         caption:
           "Kadi's architecture: browsers send intents over Socket.IO to an authoritative server, which validates every move with a pure rules engine and saves each change to SQLite.",
@@ -231,7 +254,7 @@ export const projects: Project[] = [
             link: "intents ↓ · per-player views ↑ (Socket.IO)",
             nodes: [
               { name: "Browser UI", detail: "Next.js and React. Renders views only", state: "built" },
-              { name: "Voice chat", detail: "WebRTC, browser to browser", state: "in-progress" },
+              { name: "Voice chat", detail: "WebRTC, browser to browser", state: "built" },
             ],
           },
           {
@@ -240,7 +263,7 @@ export const projects: Project[] = [
             nodes: [
               { name: "Authoritative game server", detail: "Rooms, turns, timers, reconnection", state: "built" },
               { name: "Bot worker pool", detail: "Bot search off the main thread", state: "built" },
-              { name: "Accounts", detail: "Sign-in, profiles, leaderboard", state: "in-progress" },
+              { name: "Accounts", detail: "Google sign-in, profiles, leaderboard", state: "built" },
             ],
           },
           {
@@ -263,46 +286,8 @@ export const projects: Project[] = [
         { label: "M7 · Resilience", detail: "Reconnection, 30-second grace, restart recovery", state: "built" },
         { label: "M8 · Multiplayer E2E", detail: "2, 3 and 4 players tested end to end in CI", state: "built" },
         { label: "M9 · Launch readiness", detail: "Limits, logs, crash reports, link previews, home-screen app, privacy and terms", state: "built" },
-        { label: "M10 · Player accounts", detail: "Sign-in, profiles, streaks, leaderboard; waiting on SMS keys", state: "in-progress" },
+        { label: "M10 · Player accounts", detail: "Google sign-in, profiles, streaks, public leaderboard", state: "built" },
       ],
-    },
-  },
-
-  // ─────────────────────────────────────────────────────────── AI EXPLAINER
-  {
-    slug: "ai-explainer",
-    name: "AI Explainer",
-    category: "Applied AI / Education",
-    summary:
-      "An experiment in using AI to explain complex topics clearly, at the level the learner needs.",
-    status: "experimental",
-    visibility: "private",
-    order: 3,
-    visual: "explainer",
-    // No verified implementation yet, so no case study page is generated.
-    caseStudyState: "none",
-    stack: [],
-    features: [
-      { label: "Plain-language explanations of complex topics", state: "experimental" },
-      { label: "AI-assisted content generation", state: "experimental" },
-      { label: "Accessible, learner-friendly interface", state: "planned" },
-    ],
-    links: {},
-    caseStudy: {
-      overview:
-        "An exploration of how AI can make information more accessible by explaining difficult subjects in simple, well-structured terms.",
-      problem:
-        "Good explanations depend on what the learner already knows. Most material is written for a single audience, so beginners find it too dense and experts find it too shallow.",
-      targetUsers: pending("Who the explanations are for"),
-      solution: pending("Describe what you have built or prototyped, and how it works"),
-      role: pending("Your role"),
-      architecture: pending("Stack, model provider and how prompts and outputs are handled"),
-      technologyChoices: [pending("Stack and model provider, and why")],
-      decisions: [pending("Key decisions, e.g. how explanations are kept accurate")],
-      challenges: pending("Challenges, e.g. accuracy, hallucination and evaluating explanation quality"),
-      lessons: pending("Trade-offs and lessons learned"),
-      media: [],
-      status: "Experimental. No implementation has been verified for this portfolio yet.",
     },
   },
 
@@ -315,10 +300,11 @@ export const projects: Project[] = [
       "A full-stack listings marketplace with seller accounts, moderation, enquiries and subscription billing, being hardened for public launch.",
     status: "pre-launch",
     visibility: "private",
-    order: 4,
+    order: 3,
+    listing: "building",
     visual: "marketplace",
     // No further detail is added until then.
-    caseStudyState: "incomplete",
+    caseStudyState: "none",
     stack: [
       "Next.js",
       "TypeScript",

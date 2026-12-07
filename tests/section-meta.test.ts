@@ -5,7 +5,7 @@ import { aboutMeta, aiMeta, contactMeta, experienceMeta, projectsMeta } from "@/
 describe("section header notes", () => {
   it("summarise education", () => expect(aboutMeta()).toBe("Major in Computer Science · 2024"));
   it("summarise the experience range and count", () => expect(experienceMeta()).toBe("2020–2026 · 3 roles"));
-  it("count projects and those in development", () => expect(projectsMeta()).toBe("4 projects · 1 in development"));
+  it("count live projects and those in progress", () => expect(projectsMeta()).toBe("1 live · 2 in progress"));
   it("count AI examples by maturity, in order", () => expect(aiMeta()).toBe("1 in use · 1 experiment · 1 idea"));
   it("list only contact channels that exist", () => expect(contactMeta()).toBe("Email · WhatsApp · LinkedIn · GitHub"));
 });
