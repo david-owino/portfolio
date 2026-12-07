@@ -1,5 +1,4 @@
-import { aiExamples, experience, profile, projects, type AIMaturity } from "@/content";
-import { maturityLabel } from "@/lib/labels";
+import { experience, profile, projects } from "@/content";
 
 /**
  * Short notes shown in each section's header rule. Every value is computed
@@ -25,15 +24,6 @@ export const projectsMeta = () => {
   const live = projects.filter((p) => p.status === "live").length;
   const building = projects.filter((p) => p.listing === "building").length;
   return [live > 0 ? `${live} live` : null, building > 0 ? `${building} in progress` : null].filter(Boolean).join(" · ");
-};
-
-export const aiMeta = () => {
-  const order: AIMaturity[] = ["in-use", "experiment", "idea"];
-  return order
-    .map((m) => [m, aiExamples.filter((e) => e.maturity === m).length] as const)
-    .filter(([, n]) => n > 0)
-    .map(([m, n]) => `${n} ${maturityLabel[m].toLowerCase()}`)
-    .join(" · ");
 };
 
 export const skillsMeta = () => "Evidence of use, not self-ratings";

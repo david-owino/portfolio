@@ -1,5 +1,4 @@
 import { About } from "@/components/about/about";
-import { AISection } from "@/components/ai/ai-section";
 import { Contact } from "@/components/contact/contact";
 import { Experience } from "@/components/experience/experience";
 import { Hero } from "@/components/hero/hero";
@@ -19,7 +18,7 @@ const personJsonLd = {
   ...(profile.email ? { email: `mailto:${profile.email}` } : {}),
   sameAs: [profile.github, profile.linkedin],
   alumniOf: profile.education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.institution })),
-  knowsAbout: ["Web development", "React", "TypeScript", "Next.js", "PostgreSQL", "Supabase", "Applied AI"],
+  knowsAbout: ["Web development", "React", "TypeScript", "Next.js", "PostgreSQL", "Supabase", "Socket.IO", "AI-powered products"],
 };
 
 export default function Home() {
@@ -27,10 +26,9 @@ export default function Home() {
     <>
       <JsonLd data={personJsonLd} />
       <Hero />
-      <About />
-      <Experience />
       <Projects />
-      <AISection />
+      <Experience />
+      <About />
       <Skills />
       <Contact />
     </>

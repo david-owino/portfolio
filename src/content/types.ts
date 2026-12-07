@@ -22,7 +22,7 @@ export const isPending = (value: unknown): value is Pending =>
 
 export interface Profile {
   name: string;
-  /** Professional title, e.g. "Software Developer | AI Product Builder". */
+  /** Professional title, e.g. "Software Developer | Full-Stack & AI-Powered Products". */
   title: string;
   hero: {
     headline: string;
@@ -31,14 +31,8 @@ export interface Profile {
     summary: string;
   };
   about: {
-    /** One or two sentences: who David is and what he enjoys doing. */
+    /** A short paragraph: background and how David works. Every fact must match experience/education data. */
     intro: string;
-    /** The career progression, oldest first. Every fact must match experience/education data. */
-    chapters: AboutChapter[];
-    /** A short reflection in David's own words. Never written on his behalf. */
-    reflection: Text;
-    /** Closing statement for the section. */
-    closing: Text;
   };
   /** Areas of focus, shown in the hero "at a glance" strip. Keep to 2–4 short items. */
   focus: string[];
@@ -63,13 +57,6 @@ export interface Profile {
   photo: { src: string; alt: string } | null;
   github: string;
   linkedin: string;
-}
-
-export interface AboutChapter {
-  /** e.g. "2020–2024" */
-  period: string;
-  title: string;
-  body: string;
 }
 
 // ─── Experience ─────────────────────────────────────────────────────────────
@@ -247,28 +234,6 @@ export interface Project {
   /** What the next version adds. Listed under "Next up" in the case study; not counted as features. */
   nextUp?: string[];
   caseStudy: CaseStudy;
-}
-
-// ─── Applied AI ─────────────────────────────────────────────────────────────
-
-/** Separates working practice from experiments and ideas. */
-export type AIMaturity = "in-use" | "experiment" | "idea";
-
-export interface AIExample {
-  title: string;
-  maturity: AIMaturity;
-  problem: string;
-  approach: string;
-  value: string;
-  /** Slug of a related project, if any. */
-  project?: string;
-}
-
-/** How David approaches AI. Each principle must point to something he actually did. */
-export interface AIPrinciple {
-  title: string;
-  body: string;
-  evidence: string;
 }
 
 // ─── Site / SEO ─────────────────────────────────────────────────────────────

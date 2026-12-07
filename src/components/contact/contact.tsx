@@ -97,16 +97,16 @@ export function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="relative overflow-hidden border-t border-line">
       <div aria-hidden="true" className="atmosphere grain pointer-events-none absolute inset-0 rotate-180" />
       <div className="container-page relative py-24 md:py-32">
-        <SectionLabel index={6} meta={contactMeta()} />
+        <SectionLabel index={5} meta={contactMeta()} />
         <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
           <div className="reveal">
             <h2 id="contact-title" className="display text-section text-balance text-text">
-              Have a problem worth solving? <em>Let&apos;s talk.</em>
+              Hiring a full-stack developer? <em>Let&apos;s talk.</em>
             </h2>
             {/* No availability claim here: that is only shown once confirmed (profile.availability). */}
             <p className="mt-6 max-w-md text-lg text-muted">
-              Whether you&apos;re hiring, have a product in mind or want to collaborate, tell me what you&apos;re working
-              on and I&apos;ll get back to you.
+              I&apos;m looking for a remote full-stack role. Tell me about the team and what you&apos;re building, and
+              I&apos;ll get back to you.
             </p>
             {cv && (
               <ButtonLink href={cv} download variant="secondary" className="mt-8">

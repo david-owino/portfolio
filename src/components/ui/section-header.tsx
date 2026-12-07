@@ -1,5 +1,5 @@
-/** Total numbered sections on the home page, for the "01/06" index. */
-export const SECTION_COUNT = 6;
+/** Total numbered sections on the home page, for the "01/05" index. */
+export const SECTION_COUNT = 5;
 
 /**
  * The "build sheet" rule that opens every section: a hairline, the section's

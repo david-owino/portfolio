@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import type { AIMaturity, FeatureState, ProjectStatus } from "@/content";
-import { featureLabel, maturityLabel, statusLabel } from "@/lib/labels";
+import type { FeatureState, ProjectStatus } from "@/content";
+import { featureLabel, statusLabel } from "@/lib/labels";
 
 export type BadgeTone = "accent" | "warn" | "neutral" | "outline";
 
@@ -51,14 +51,4 @@ const featureTone: Record<FeatureState, BadgeTone> = {
 
 export const FeatureBadge = ({ state }: { state: FeatureState }) => (
   <Badge tone={featureTone[state]}>{featureLabel[state]}</Badge>
-);
-
-const maturityTone: Record<AIMaturity, BadgeTone> = {
-  "in-use": "accent",
-  experiment: "warn",
-  idea: "outline",
-};
-
-export const MaturityBadge = ({ maturity }: { maturity: AIMaturity }) => (
-  <Badge tone={maturityTone[maturity]}>{maturityLabel[maturity]}</Badge>
 );
