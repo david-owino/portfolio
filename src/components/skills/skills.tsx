@@ -15,7 +15,7 @@ export function Skills() {
   return (
     <section id="skills" aria-labelledby="skills-title" className="container-page py-24 md:py-32">
       <SectionHeader
-        index={5}
+        index={4}
         meta={skillsMeta()}
         title="Skills"
         id="skills-title"

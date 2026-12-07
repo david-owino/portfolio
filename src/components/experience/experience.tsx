@@ -10,7 +10,7 @@ const at = (d: YearMonth, edge: "start" | "end") =>
   d.year + (d.month ? (edge === "start" ? d.month - 1 : d.month) / 12 : edge === "start" ? 0 : 1);
 
 /**
- * A year scale showing every role and the diploma side by side, so overlapping
+ * A year scale showing every role and the studies side by side, so overlapping
  * dates are visible at a glance. Decorative: the list below carries the same facts.
  */
 function Timeline() {
@@ -24,7 +24,7 @@ function Timeline() {
     })),
     ...profile.education.map((e) => ({
       key: e.institution,
-      label: e.qualification.replace(/^Major in /, ""),
+      label: e.qualification,
       from: e.start,
       to: e.end + 1,
       kind: "study" as const,

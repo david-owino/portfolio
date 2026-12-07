@@ -3,7 +3,7 @@ import { contactCta, currentNav, navHref, navItems } from "@/lib/nav";
 
 describe("navigation", () => {
   it("matches the spec's six items, in order", () => {
-    expect(navItems.map((n) => n.label)).toEqual(["Home", "About", "Experience", "Projects", "Skills", "Contact"]);
+    expect(navItems.map((n) => n.label)).toEqual(["Home", "Projects", "Experience", "About", "Skills", "Contact"]);
   });
 
   it("builds links that work from any page", () => {

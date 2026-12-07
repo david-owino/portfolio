@@ -9,9 +9,33 @@ import { formatYearMonth } from "@/lib/site";
 export function AtAGlance() {
   const role = experience[0];
   const education = profile.education[0];
-  const building = sortedProjects().filter((p) => p.status === "in-development" || p.status === "private-development");
+  const shipped = sortedProjects().filter((p) => p.status === "live");
 
   const cells: { label: string; value: React.ReactNode; sub?: string }[] = [];
+
+  // Proof first: what's live.
+  if (shipped.length > 0) {
+    cells.push({
+      label: "Shipped",
+      value: (
+        <span>
+          {shipped.map((p, i) => (
+            <span key={p.slug}>
+              {p.caseStudyState !== "none" ? (
+                <Link href={`/projects/${p.slug}`} className="link">
+                  {p.name}
+                </Link>
+              ) : (
+                p.name
+              )}
+              {i < shipped.length - 1 && <span className="text-subtle"> · </span>}
+            </span>
+          ))}
+        </span>
+      ),
+      sub: shipped.length === 1 ? `Live · ${shipped[0]!.category.split(" / ").pop()}` : "Live",
+    });
+  }
 
   if (role) {
     cells.push({
@@ -25,28 +49,6 @@ export function AtAGlance() {
       label: "Education",
       value: education.qualification,
       sub: `${education.institution} · ${education.end}`,
-    });
-  }
-  if (building.length > 0) {
-    cells.push({
-      label: "Building",
-      value: (
-        <span>
-          {building.map((p, i) => (
-            <span key={p.slug}>
-              {p.caseStudyState !== "none" ? (
-                <Link href={`/projects/${p.slug}`} className="link">
-                  {p.name}
-                </Link>
-              ) : (
-                p.name
-              )}
-              {i < building.length - 1 && <span className="text-subtle"> · </span>}
-            </span>
-          ))}
-        </span>
-      ),
-      sub: "In development",
     });
   }
   if (profile.focus.length > 0) {

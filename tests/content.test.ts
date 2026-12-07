@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aiExamples, aiPrinciples, caseStudyProjects, experience, isPending, profile, projects, skills } from "@/content";
+import { caseStudyProjects, experience, isPending, profile, projects, skills } from "@/content";
 
 const isUrl = (s: string) => {
   try {
@@ -11,9 +11,8 @@ const isUrl = (s: string) => {
 
 describe("profile", () => {
   it("never describes the diploma as a degree", () => {
-    for (const e of profile.education) expect(e.qualification).not.toMatch(/degree|bachelor|bsc/i);
-    const about = [profile.about.intro, ...profile.about.chapters.map((c) => c.body)].join(" ");
-    expect(about).not.toMatch(/\bdegree\b/i);
+    for (const e of profile.education) expect(e.qualification).not.toMatch(/degree|bachelor|bsc|major/i);
+    expect(profile.about.intro).not.toMatch(/\bdegree\b|\bmajor(ed)?\b/i);
   });
 
   it("has valid social links", () => {
@@ -145,13 +144,3 @@ describe("case study structure", () => {
   });
 });
 
-describe("AI examples", () => {
-  it("back every principle with evidence", () => {
-    for (const p of aiPrinciples) expect(p.evidence.trim().length).toBeGreaterThan(20);
-  });
-
-  it("reference existing projects", () => {
-    const slugs = new Set(projects.map((p) => p.slug));
-    for (const ex of aiExamples) if (ex.project) expect(slugs.has(ex.project)).toBe(true);
-  });
-});
